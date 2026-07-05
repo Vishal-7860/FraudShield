@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI FraudShield - Banking Transaction Security</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Dynamic Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center text-white" href="index.html">
+                <i class="bi bi-shield-lock-fill text-primary me-2 fs-3 animate-pulse"></i>
+                <span>Fraud<span class="text-primary">Shield</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-collapse navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link text-secondary px-3" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary px-3" href="#architecture">How It Works</a></li>
+                    <li class="nav-item me-3">
+                        <button class="btn btn-link nav-link mode-toggle px-2" id="theme-toggle-btn">
+                            <i id="theme-toggle-icon" class="bi bi-sun-fill"></i>
+                        </button>
+                    </li>
+                    <li class="nav-item"><a class="btn btn-outline-custom me-2" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom" href="register.html">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Showcase Section -->
+    <header class="hero-section text-center text-md-start">
+        <div class="container">
+            <div class="row align-items-center min-vh-100 py-5">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-50 px-3 py-2 rounded-pill mb-3">
+                        <i class="bi bi-cpu-fill"></i> Random Forest AI Model Active
+                    </span>
+                    <h1 class="display-3 font-weight-bold text-white mb-3">
+                        Real-Time <span class="gradient-text">AI Fraud Detection</span> for Banking
+                    </h1>
+                    <p class="lead text-secondary mb-4">
+                        Protect financial operations from emerging fraud patterns. Secure transactions with instant AI-driven classification, geolocation verification, and real-time risk scores.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-3">
+                        <a href="register.html" class="btn btn-primary-custom px-4 py-3 fs-5">
+                            Create Demo Account
+                        </a>
+                        <a href="login.html" class="btn btn-outline-custom px-4 py-3 fs-5">
+                            Launch Portal
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <!-- Glassmorphism Preview Card -->
+                    <div class="glass-card p-4 mx-auto text-start" style="max-width: 500px; transform: rotate(1deg);">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-secondary small font-monospace"><i class="bi bi-activity"></i> LIVE SCORING ENGINE</span>
+                            <span class="badge bg-danger text-white alert-pulse">High Risk</span>
+                        </div>
+                        <div class="bg-black bg-opacity-25 rounded p-3 mb-3 border-start border-4 border-danger">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-white h5 mb-0">Withdrawal Action</span>
+                                <span class="text-danger font-weight-bold h5 mb-0">$9,850.00</span>
+                            </div>
+                            <small class="text-secondary d-block mb-1"><strong>Receiver:</strong> External Cash-out Terminal</small>
+                            <small class="text-secondary d-block"><strong>Location:</strong> Lagos, Nigeria (IP: 197.210.64.12)</small>
+                        </div>
+                        
+                        <div class="d-flex gap-4 border-top border-white border-opacity-10 pt-3">
+                            <div>
+                                <small class="text-secondary d-block">Fraud Probability</small>
+                                <span class="text-white font-weight-bold h4">92.4%</span>
+                            </div>
+                            <div>
+                                <small class="text-secondary d-block">Device Used</small>
+                                <span class="text-white font-weight-bold h4"><i class="bi bi-phone"></i> Mobile</span>
+                            </div>
+                            <div>
+                                <small class="text-secondary d-block">Confidence Score</small>
+                                <span class="text-white font-weight-bold h4">97.8%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3 p-2 bg-danger bg-opacity-10 border border-danger border-opacity-20 rounded">
+                            <small class="text-danger"><i class="bi bi-shield-slash-fill"></i> Flagged: Transaction amount exceeds normal limits; Request executed from an unfamiliar geographic region.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Key Core Features -->
+    <section id="features" class="py-5 bg-black bg-opacity-20 border-top border-bottom border-white border-opacity-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 font-weight-bold text-white mb-2">AI-Driven Threat Mitigation</h2>
+                <p class="lead text-secondary">Advanced algorithms securing every tier of transaction pipelines.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="metric-icon blue mb-3"><i class="bi bi-cpu"></i></div>
+                        <h4 class="text-white font-weight-bold mb-2">Random Forest Scoring</h4>
+                        <p class="text-secondary mb-0">Evaluate transactions against structured profiles (Amounts, times, devices, locations) using an AI model trained to predict risk instantly.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="metric-icon green mb-3"><i class="bi bi-geo-alt"></i></div>
+                        <h4 class="text-white font-weight-bold mb-2">GeoIP Verification</h4>
+                        <p class="text-secondary mb-0">Cross-reference client IP addresses with real-time location metrics using location APIs, detecting impossible velocity anomalies.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="metric-icon orange mb-3"><i class="bi bi-bell"></i></div>
+                        <h4 class="text-white font-weight-bold mb-2">Instant Alerts</h4>
+                        <p class="text-secondary mb-0">Notify account holders via automated warnings if suspicious anomalies are detected, letting users review risk scores from their panels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Architecture Breakdown -->
+    <section id="architecture" class="container py-5 my-5">
+        <div class="row align-items-center py-5">
+            <div class="col-lg-5 mb-5 mb-lg-0">
+                <h2 class="display-5 font-weight-bold text-white mb-3">Production Quality Architecture</h2>
+                <p class="text-secondary mb-4">
+                    Engineered using modern standards: REST API backend, standalone frontend, and local database routing. Suitable for academic presentation and real-world deployment.
+                </p>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-25 text-primary rounded-circle p-2 me-3"><i class="bi bi-database-check"></i></div>
+                    <div>
+                        <h6 class="text-white mb-0 font-weight-bold">SQL Database Schema</h6>
+                        <small class="text-secondary">Fully-relational schema with cascade updates and constraints.</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-success bg-opacity-25 text-success rounded-circle p-2 me-3"><i class="bi bi-lock-fill"></i></div>
+                    <div>
+                        <h6 class="text-white mb-0 font-weight-bold">JWT Stateless Session</h6>
+                        <small class="text-secondary">Stateless security tokens with header authorization filters.</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="bg-warning bg-opacity-25 text-warning rounded-circle p-2 me-3"><i class="bi bi-graph-up-arrow"></i></div>
+                    <div>
+                        <h6 class="text-white mb-0 font-weight-bold">Chart.js Analytics</h6>
+                        <small class="text-secondary">Aggregated statistics mapping fraud counts and types.</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-7 px-lg-5 text-center">
+                <div class="glass-card p-4 text-start font-monospace text-secondary fs-6">
+                    <span class="text-success">// Python Flask ML Engine API Pipeline</span><br>
+                    <span class="text-white">@app.route('/api/user/transaction', methods=['POST'])</span><br>
+                    <span class="text-white">@token_required</span><br>
+                    <span class="text-white">def make_transaction(current_user):</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;amount = request.json['amount']<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;device = request.json['device_type']<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;ip = request.json['ip_address']<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;location = get_ip_geolocation(ip)<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary"># Predict using Random Forest</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;prediction = model.predict(scaled_features)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;probability = model.predict_proba(scaled_features)[0][1]<br>
+                    <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;if prediction == 1:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-danger">trigger_fraud_alert(current_user, tx)</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-danger">send_warning_email(current_user.email, tx)</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return jsonify(tx_results)<br>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-top border-white border-opacity-5 py-4 bg-black bg-opacity-40">
+        <div class="container text-center">
+            <p class="text-secondary mb-0">&copy; 2026 AI FraudShield Project Portal. Engineered for security.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

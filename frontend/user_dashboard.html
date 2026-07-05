@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield - User Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a class="navbar-brand d-flex align-items-center text-white mb-4" href="index.html">
+                <i class="bi bi-shield-lock-fill text-primary me-2 fs-3"></i>
+                <span>Fraud<span class="text-primary">Shield</span></span>
+            </a>
+            
+            <div class="text-center p-3 mb-4 rounded bg-black bg-opacity-25 border border-white border-opacity-5">
+                <div class="metric-icon blue mx-auto mb-2"><i class="bi bi-person-fill"></i></div>
+                <h6 class="text-white mb-0" id="sidebar-username">Loading...</h6>
+                <small class="text-secondary">Client Account</small>
+            </div>
+            
+            <nav class="nav flex-column mb-auto">
+                <a class="sidebar-nav-link active" data-bs-toggle="tab" href="#panel-overview">
+                    <i class="bi bi-grid-1x2-fill"></i> Overview
+                </a>
+                <a class="sidebar-nav-link" data-bs-toggle="tab" href="#panel-alerts">
+                    <i class="bi bi-shield-exclamation"></i> Security Center
+                    <span class="badge bg-danger rounded-pill ms-auto" id="alert-count-badge" style="display: none;">0</span>
+                </a>
+                <a class="sidebar-nav-link" data-bs-toggle="tab" href="#panel-profile">
+                    <i class="bi bi-person-gear"></i> Settings
+                </a>
+            </nav>
+            
+            <div class="border-top border-white border-opacity-10 pt-3 d-flex align-items-center justify-content-between">
+                <button class="btn btn-link text-secondary p-0 mode-toggle" id="theme-toggle-btn">
+                    <i id="theme-toggle-icon" class="bi bi-sun-fill"></i>
+                </button>
+                <a href="#" class="btn btn-sm btn-outline-danger" id="logout-btn">
+                    <i class="bi bi-box-arrow-left"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <main class="main-content">
+            <div class="tab-content" id="dashboardTabs">
+                
+                <!-- Tab Panel 1: Overview & Transaction Form -->
+                <div class="tab-pane fade show active" id="panel-overview">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="text-white font-weight-bold mb-0">Overview</h2>
+                            <p class="text-secondary mb-0">Welcome back, <span id="user-welcome-name" class="text-white font-weight-bold">Client</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4 mb-4">
+                        <!-- Balance Metric Card -->
+                        <div class="col-md-5">
+                            <div class="glass-card metric-card h-100 d-flex flex-column justify-content-center">
+                                <span class="text-secondary small font-monospace"><i class="bi bi-wallet2"></i> WALLET BALANCE</span>
+                                <h1 class="display-5 text-white font-weight-bold my-2" id="wallet-balance">$0.00</h1>
+                                <small class="text-success"><i class="bi bi-check-circle-fill"></i> Secured by Real-Time AI Monitor</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Transaction Submission Form -->
+                        <div class="col-md-7">
+                            <div class="glass-card p-4">
+                                <h5 class="text-white font-weight-bold mb-3"><i class="bi bi-arrow-left-right text-primary"></i> Score New Transaction</h5>
+                                <form id="transaction-form">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="tx-type" class="form-label text-secondary small">Transaction Type</label>
+                                            <select class="form-select form-control-custom" id="tx-type" required>
+                                                <option value="transfer">Funds Transfer</option>
+                                                <option value="deposit">Account Deposit</option>
+                                                <option value="withdrawal">Account Withdrawal</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="tx-amount" class="form-label text-secondary small">Amount ($)</label>
+                                            <input type="number" step="0.01" class="form-control form-control-custom" id="tx-amount" placeholder="e.g. 250.00" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3" id="recipient-group">
+                                            <label for="tx-recipient" class="form-label text-secondary small">Recipient Username</label>
+                                            <input type="text" class="form-control form-control-custom" id="tx-recipient" placeholder="e.g. janedoe" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="tx-device" class="form-label text-secondary small">Device Type</label>
+                                            <select class="form-select form-control-custom" id="tx-device" required>
+                                                <option value="Desktop">Desktop Browser</option>
+                                                <option value="Mobile">Mobile App</option>
+                                                <option value="Tablet">Tablet Interface</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary-custom px-4" id="btn-submit-tx">
+                                            Submit Transaction
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Transactions -->
+                    <div class="glass-card p-4">
+                        <h5 class="text-white font-weight-bold mb-3"><i class="bi bi-clock-history"></i> Recent Transactions</h5>
+                        <div class="table-responsive">
+                            <table class="table custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Sender</th>
+                                        <th>Receiver</th>
+                                        <th>Timestamp</th>
+                                        <th>Location</th>
+                                        <th>AI Prediction</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-table-body">
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-3">Loading transaction data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Panel 2: Security Alerts / Center -->
+                <div class="tab-pane fade" id="panel-alerts">
+                    <h2 class="text-white font-weight-bold mb-3">Security Center</h2>
+                    <p class="text-secondary mb-4">View risk parameters and suspicious records monitored by the Random Forest classifier.</p>
+                    
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <h5 class="text-white font-weight-bold mb-3"><i class="bi bi-shield-exclamation text-danger"></i> AI Flagged Logs</h5>
+                            <div id="alerts-container">
+                                <!-- Alerts render dynamically here -->
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="glass-card p-4">
+                                <h6 class="text-white font-weight-bold mb-3"><i class="bi bi-info-circle text-primary"></i> Risk Assessment Guide</h6>
+                                <p class="text-secondary small mb-2">Every account transaction is processed through our machine learning classification model before authorization. It evaluates:</p>
+                                <ul class="text-secondary small ps-3 mb-0">
+                                    <li class="mb-2"><strong>Transaction Volume:</strong> Size vs regular account ranges.</li>
+                                    <li class="mb-2"><strong>Hourly Velocity:</strong> Midnight transfers carry elevated weights.</li>
+                                    <li class="mb-2"><strong>Unusual Geolocation:</strong> Immediate shifts in IP region.</li>
+                                    <li><strong>Terminal Signatures:</strong> Variations in device signature patterns.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Panel 3: Settings -->
+                <div class="tab-pane fade" id="panel-profile">
+                    <h2 class="text-white font-weight-bold mb-3">Profile Settings</h2>
+                    <p class="text-secondary mb-4">Update your billing details, security profile, and credentials.</p>
+                    
+                    <div class="glass-card p-4" style="max-width: 600px;">
+                        <form id="profile-form">
+                            <div class="mb-3">
+                                <label for="profile-fullname" class="form-label text-secondary small">Full Name</label>
+                                <input type="text" class="form-control form-control-custom" id="profile-fullname" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="profile-email" class="form-label text-secondary small">Email Address</label>
+                                    <input type="email" class="form-control form-control-custom" id="profile-email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="profile-phone" class="form-label text-secondary small">Phone Number</label>
+                                    <input type="text" class="form-control form-control-custom" id="profile-phone">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="profile-address" class="form-label text-secondary small">Billing Address</label>
+                                <input type="text" class="form-control form-control-custom" id="profile-address">
+                            </div>
+                            <div class="mb-4">
+                                <label for="profile-password" class="form-label text-secondary small">Update Password (leave blank to keep current)</label>
+                                <input type="password" class="form-control form-control-custom" id="profile-password" placeholder="••••••••">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary-custom px-4">
+                                Save Profile Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Prediction Scoring Result Modal -->
+    <div class="modal fade" id="predictionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card p-2 text-white bg-dark">
+                <div class="modal-header border-bottom-0 pb-1">
+                    <h5 class="modal-title font-weight-bold" id="predictionModalLabel">AI Evaluation Output</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-start py-3">
+                    <p class="text-secondary mb-3">The transaction request was scored by the Random Forest Classifier on the Flask server:</p>
+                    
+                    <div class="row mb-3 g-2">
+                        <div class="col-6">
+                            <div class="bg-black bg-opacity-35 rounded p-3 text-center">
+                                <small class="text-secondary d-block">AI Decision</small>
+                                <span id="modal-prediction" class="h5 mb-0">Genuine</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-black bg-opacity-35 rounded p-3 text-center">
+                                <small class="text-secondary d-block">Risk Rating</small>
+                                <span id="modal-risk" class="status-badge bg-success text-white">Low</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3 g-2">
+                        <div class="col-6">
+                            <div class="bg-black bg-opacity-35 rounded p-3 text-center">
+                                <small class="text-secondary d-block">Fraud Probability</small>
+                                <span id="modal-prob" class="h4 text-white font-weight-bold mb-0">0.0%</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-black bg-opacity-35 rounded p-3 text-center">
+                                <small class="text-secondary d-block">Device Risk Score</small>
+                                <span id="modal-score" class="h4 text-white font-weight-bold mb-0">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Explanation details for warnings -->
+                    <div id="modal-reason-box" class="p-3 bg-danger bg-opacity-10 border border-danger border-opacity-20 rounded" style="display: none;">
+                        <small class="text-danger fw-bold d-block mb-1"><i class="bi bi-shield-exclamation"></i> Flag Explanations:</small>
+                        <p class="text-danger small mb-0" id="modal-reason"></p>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0 text-end">
+                    <button type="button" class="btn btn-outline-custom px-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="notification-container" class="position-fixed bottom-0 end-0 p-3 z-3"></div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/user.js"></script>
+</body>
+</html>

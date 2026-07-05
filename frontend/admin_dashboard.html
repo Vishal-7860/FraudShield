@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield - Admin Control Panel</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a class="navbar-brand d-flex align-items-center text-white mb-4" href="index.html">
+                <i class="bi bi-shield-lock-fill text-primary me-2 fs-3"></i>
+                <span>Fraud<span class="text-primary">Shield</span></span>
+            </a>
+            
+            <div class="text-center p-3 mb-4 rounded bg-black bg-opacity-25 border border-white border-opacity-5">
+                <div class="metric-icon red mx-auto mb-2"><i class="bi bi-shield-lock"></i></div>
+                <h6 class="text-white mb-0" id="sidebar-username">admin (Admin)</h6>
+                <small class="text-secondary">System Administrator</small>
+            </div>
+            
+            <nav class="nav flex-column mb-auto">
+                <a class="sidebar-nav-link active" data-bs-toggle="tab" href="#panel-admin-overview">
+                    <i class="bi bi-speedometer2"></i> Analytics
+                </a>
+                <a class="sidebar-nav-link" data-bs-toggle="tab" href="#panel-admin-users">
+                    <i class="bi bi-people"></i> Manage Users
+                </a>
+                <a class="sidebar-nav-link" data-bs-toggle="tab" href="#panel-admin-alerts">
+                    <i class="bi bi-exclamation-octagon"></i> Review Alerts
+                </a>
+                <a class="sidebar-nav-link" data-bs-toggle="tab" href="#panel-admin-transactions">
+                    <i class="bi bi-journal-text"></i> Transactions Log
+                </a>
+            </nav>
+            
+            <div class="border-top border-white border-opacity-10 pt-3 d-flex align-items-center justify-content-between">
+                <button class="btn btn-link text-secondary p-0 mode-toggle" id="theme-toggle-btn">
+                    <i id="theme-toggle-icon" class="bi bi-sun-fill"></i>
+                </button>
+                <a href="#" class="btn btn-sm btn-outline-danger" id="logout-btn">
+                    <i class="bi bi-box-arrow-left"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <main class="main-content">
+            <div class="tab-content">
+                
+                <!-- Tab Panel 1: Analytics Dashboard -->
+                <div class="tab-pane fade show active" id="panel-admin-overview">
+                    <div class="mb-4">
+                        <h2 class="text-white font-weight-bold mb-0">System Analytics</h2>
+                        <p class="text-secondary mb-0">Real-time indicators processed by the machine learning pipeline.</p>
+                    </div>
+                    
+                    <!-- Metrics Row -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4 col-lg-2">
+                            <div class="glass-card metric-card text-center">
+                                <span class="text-secondary small font-monospace d-block">TOTAL USERS</span>
+                                <h2 class="text-white font-weight-bold mt-2 mb-0" id="stat-total-users">0</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <div class="glass-card metric-card text-center">
+                                <span class="text-secondary small font-monospace d-block">BLOCKED</span>
+                                <h2 class="text-white font-weight-bold mt-2 mb-0 text-warning" id="stat-blocked-users">0</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <div class="glass-card metric-card text-center">
+                                <span class="text-secondary small font-monospace d-block">TRANSACTIONS</span>
+                                <h2 class="text-white font-weight-bold mt-2 mb-0" id="stat-total-txs">0</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="glass-card metric-card text-center">
+                                <span class="text-secondary small font-monospace d-block">VOLUME SECURED</span>
+                                <h2 class="text-white font-weight-bold mt-2 mb-0 text-success" id="stat-volume">$0</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="glass-card metric-card text-center">
+                                <span class="text-secondary small font-monospace d-block">FRAUD COMMITTED (RATE)</span>
+                                <h2 class="text-white font-weight-bold mt-2 mb-0 text-danger">
+                                    <span id="stat-fraud-count">0</span> (<span id="stat-fraud-rate">0%</span>)
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Analytics Graphs Grid -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="glass-card p-4">
+                                <h6 class="text-white font-weight-bold mb-3"><i class="bi bi-pie-chart"></i> Transactions by Type</h6>
+                                <canvas id="chart-tx-types" style="max-height: 250px;"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="glass-card p-4">
+                                <h6 class="text-white font-weight-bold mb-3"><i class="bi bi-bar-chart-steps"></i> Risk Thresholds</h6>
+                                <canvas id="chart-risks" style="max-height: 250px;"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="glass-card p-4">
+                                <h6 class="text-white font-weight-bold mb-3"><i class="bi bi-phone"></i> Terminal Devices Used</h6>
+                                <canvas id="chart-devices" style="max-height: 250px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Panel 2: User Management -->
+                <div class="tab-pane fade" id="panel-admin-users">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="text-white font-weight-bold mb-0">Registered User Accounts</h2>
+                            <p class="text-secondary mb-0">Suspend or delete customer wallets accessing banking features.</p>
+                        </div>
+                        <div style="width: 250px;">
+                            <input type="text" class="form-control form-control-custom" id="user-search" placeholder="Search by name/username...">
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-4">
+                        <div class="table-responsive">
+                            <table class="table custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Full Name</th>
+                                        <th>Email Address</th>
+                                        <th>Wallet Balance</th>
+                                        <th>System Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body">
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-3">Loading users directory...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Panel 3: Review Alerts Queue -->
+                <div class="tab-pane fade" id="panel-admin-alerts">
+                    <div class="mb-4">
+                        <h2 class="text-white font-weight-bold mb-0">Review Suspicious Activity</h2>
+                        <p class="text-secondary mb-0">Verify transaction anomalies flagged as fraud by the Random Forest model.</p>
+                    </div>
+                    
+                    <div class="glass-card p-4">
+                        <div class="table-responsive">
+                            <table class="table custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Account Holder</th>
+                                        <th>Amount</th>
+                                        <th>Risk Confidence</th>
+                                        <th>Anomaly Reason</th>
+                                        <th>Operational Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-alerts-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-3">Loading security queue...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Panel 4: Complete Transactions Log -->
+                <div class="tab-pane fade" id="panel-admin-transactions">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="text-white font-weight-bold mb-0">Transactions Log</h2>
+                            <p class="text-secondary mb-0">Complete historical financial ledger including AI diagnostics.</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-custom text-white" id="btn-export-csv"><i class="bi bi-file-earmark-spreadsheet"></i> Export CSV</button>
+                            <button class="btn btn-primary-custom" id="btn-export-pdf"><i class="bi bi-file-pdf"></i> PDF Audit</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Filter Navigation tabs -->
+                    <div class="mb-3">
+                        <button class="btn btn-sm btn-outline-custom text-white me-2 active" id="tab-all-txs">All Transactions</button>
+                        <button class="btn btn-sm btn-outline-custom text-white" id="tab-fraud-txs">Flagged Anomaly Only</button>
+                    </div>
+                    
+                    <div class="glass-card p-4">
+                        <div class="table-responsive">
+                            <table class="table custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tx ID</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Sender</th>
+                                        <th>Receiver</th>
+                                        <th>Timestamp</th>
+                                        <th>Location</th>
+                                        <th>AI Score</th>
+                                        <th>Prediction</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-txs-tbody">
+                                    <tr>
+                                        <td colspan="9" class="text-center text-muted py-3">Loading transaction journals...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="notification-container" class="position-fixed bottom-0 end-0 p-3 z-3"></div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
