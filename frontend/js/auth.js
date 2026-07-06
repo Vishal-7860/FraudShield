@@ -6,7 +6,7 @@ const API_URL = window.location.hostname === '127.0.0.1' ||
                 window.location.protocol === 'file:' ||
                 window.location.hostname === ''
     ? 'http://127.0.0.1:5000'
-    : 'https://fraud-detection-backend-flask.onrender.com'; // Fallback production backend URL
+    :  'https://fraudshield-t5s9.onrender.com'; // Fallback production backend URL
 
 // Retrieve elements from storage
 function getToken() {
